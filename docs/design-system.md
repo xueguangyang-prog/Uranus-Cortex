@@ -17,33 +17,31 @@ The design system follows five principles:
 4. **Carbon consistency** — use Carbon components, tokens, and interaction conventions before creating custom equivalents.
 5. **Progressive disclosure** — expose essential state first; keep advanced details available without overwhelming the primary workflow.
 
-## 2. Brand direction — proposed, not approved
+## 2. Brand direction
 
-Recommended direction: **dark engineering workspace** with a restrained technical blue accent.
+Use the standard IBM Carbon visual language without introducing a separate Uranus Cortex brand palette.
 
 - Base character: precise, quiet, technical, dependable.
 - Avoid: consumer-chat styling, decorative gradients, excessive glass effects, oversized marketing typography, and generic admin-dashboard ornamentation.
-- Accent color should identify interaction and focus, not become a large decorative surface.
-- The product should feel like a professional engineering instrument rather than a promotional landing page.
-
-The brand palette and exact color values remain unapproved. Do not hard-code a final palette until the owner confirms it.
+- Use Carbon's standard interactive and semantic colors for their intended roles.
+- Keep the interface restrained and prioritize readability over decoration.
 
 ## 3. Carbon theme strategy
 
-### 3.1 Initial theme
+### 3.1 Default theme
 
-Use Carbon's g100 theme as the **initial implementation candidate** for the core engineering workspace. Keep theme selection centralized through Carbon's GlobalTheme or supported theme mechanism; do not scatter theme-specific colors across components.
+Use Carbon's **white (light) theme** as the default theme throughout the product. Do not add a dark-theme implementation or theme switcher unless explicitly requested later.
 
-This is a recommendation, not a final brand decision. Validate contrast and code-editor integration before locking it.
+Keep theme configuration centralized through Carbon's supported theme mechanism. Do not scatter theme-specific color values across components.
 
 ### 3.2 Token policy
 
-- Prefer Carbon design tokens and component themes over raw color values.
-- Use semantic tokens for text, surfaces, borders, interactive elements, and status.
-- Product-specific tokens must be defined in one documented layer and mapped to Carbon tokens where possible.
+- Use Carbon design tokens and component themes as the source of truth.
+- Use Carbon semantic tokens for text, surfaces, borders, interactive elements, and status.
+- Do not create a custom brand accent palette.
 - Do not redefine Carbon token names or silently change their meaning.
 - Do not use opacity as a substitute for a semantic disabled, hover, or selected state.
-- Any unavoidable raw color must have a documented reason and an accessibility check.
+- Any unavoidable raw color must have a documented technical reason and an accessibility check.
 
 ### 3.3 Semantic color roles
 
@@ -70,7 +68,7 @@ Never communicate a critical state by color alone.
 - Avoid all-caps labels for long phrases; reserve uppercase for short technical tags where appropriate.
 - Do not reduce essential operational text below accessible, comfortably readable sizes.
 
-Font choices beyond Carbon defaults are pending product validation.
+Use Carbon defaults; do not introduce additional font dependencies without a demonstrated need.
 
 ## 5. Spacing, layout, and density
 
@@ -89,7 +87,7 @@ No page-specific layout is defined in this specification.
 - Use borders and surface contrast to establish structure; avoid decorative shadows.
 - Reserve elevation for meaningful layering such as menus, dialogs, popovers, and transient overlays.
 - Do not apply a universal rounded-card treatment to every region.
-- Custom radii may be introduced only as documented product tokens and must remain consistent.
+- Prefer Carbon defaults; custom radii are not required.
 
 ## 7. Interaction and accessibility
 
@@ -131,7 +129,7 @@ Use the same state label in text, logs, notifications, and accessible names. Do 
 
 - Keep Carbon imports centralized where practical.
 - The current stylesheet entry point may load Carbon Sass with @use '@carbon/react';.
-- Place product tokens and theme overrides in a dedicated, documented layer after the design direction is approved.
+- Do not add custom brand tokens or theme overrides when Carbon defaults meet the requirement.
 - Do not add page styles or screen components during the foundation phase.
 - Avoid direct DOM manipulation; use React state and component APIs.
 - Keep UI state separate from server/agent execution state.
@@ -145,15 +143,13 @@ Use the same state label in text, logs, notifications, and accessible names. Do 
 - Provide reduced-motion behavior.
 - Never use animation as the sole indication that an operation is running.
 
-## 12. Decisions still requiring owner approval
+## 12. Confirmed design decisions
 
-The following are proposals, not confirmed decisions:
-
-- Final brand palette and exact color values.
-- Whether g100 is the permanent default theme or whether the product should support both dark and light themes.
-- Final UI and monospace font choices.
-- Product-specific radii and density exceptions.
-- Whether a branded accent distinct from Carbon blue is required.
+- Default theme: Carbon white (light).
+- Color system: standard IBM Carbon palette and semantic tokens.
+- No custom brand accent palette.
+- No additional dark theme or theme switcher.
+- Use Carbon typography, spacing, and component defaults unless a concrete product requirement justifies an exception.
 
 ## 13. Out of scope
 
@@ -167,8 +163,8 @@ This document does not authorize:
 
 Before implementation of product UI begins:
 
-- Brand palette and theme strategy are approved.
-- Typography and density rules are approved.
+- Carbon light theme is used as the default.
+- Carbon semantic colors and tokens are used consistently.
 - Semantic state vocabulary is accepted.
-- Accessibility baseline is accepted.
+- Accessibility baseline is applied.
 - Any deviations from Carbon are documented with rationale.
