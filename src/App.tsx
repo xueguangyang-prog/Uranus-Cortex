@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Button, Column, Grid } from '@carbon/react';
-import './styles/home.scss';
 
 const media = {
-  wheel: 'https://images.unsplash.com/photo-1760018247832-7b0a8f615353?auto=format&fit=crop&fm=jpg&q=85&w=2200',
+  wheel: 'https://images.unsplash.com/photo-1760018247832-7b0a8f615353?auto=format&fit=crop&fm=jpg&q=85&w=1400',
+  wheelTwo: 'https://images.unsplash.com/photo-1770275215437-a0f36921bae3?auto=format&fit=crop&fm=jpg&q=85&w=1400',
+  wheelThree: 'https://images.unsplash.com/photo-1757197046314-8b31cc82ebea?auto=format&fit=crop&fm=jpg&q=85&w=1400',
   car: 'https://images.unsplash.com/photo-1777959276997-ce00ccdf9d5f?auto=format&fit=crop&fm=jpg&q=85&w=1800',
   factory: 'https://images.unsplash.com/photo-1647427060118-4911c9821b82?auto=format&fit=crop&fm=jpg&q=85&w=1800',
   industrial: 'https://images.unsplash.com/photo-1755377205193-a0ade6879525?auto=format&fit=crop&fm=jpg&q=85&w=1400',
@@ -11,8 +12,8 @@ const media = {
 
 const platforms = [
   { number: '01', name: 'Monoblock', detail: 'One-piece forged construction', image: media.wheel },
-  { number: '02', name: 'Two-piece', detail: 'A tailored balance of form and function', image: media.car },
-  { number: '03', name: 'Three-piece', detail: 'Modular architecture. Individual character.', image: media.wheel },
+  { number: '02', name: 'Two-piece', detail: 'A tailored balance of form and function', image: media.wheelTwo },
+  { number: '03', name: 'Three-piece', detail: 'Modular architecture. Individual character.', image: media.wheelThree },
 ];
 
 const process = [
@@ -29,7 +30,7 @@ const specifications = [
   ['Construction', 'Monoblock · 2-piece · 3-piece'],
 ];
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
+function Eyebrow({ children }: { children: ReactNode }) {
   return <div className="section-eyebrow"><span />{children}</div>;
 }
 
