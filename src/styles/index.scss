@@ -1,6 +1,3 @@
-/**
- * Carbon foundation.
- * Product-specific tokens and theme overrides will be added after the
- * Uranus Cortex design specification is approved.
- */
+/** Carbon v11 foundation. Carbon's white theme is the product default. */
 @use '@carbon/react';
+@use './home';
