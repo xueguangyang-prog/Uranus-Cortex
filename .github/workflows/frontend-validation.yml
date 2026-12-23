@@ -27,7 +27,7 @@ jobs:
       - name: Upload production build
         uses: actions/upload-artifact@v4
         with:
-          name: uranium-cortex-dist
+          name: uranus-cortex-dist
           path: dist/
           if-no-files-found: error
           retention-days: 3
