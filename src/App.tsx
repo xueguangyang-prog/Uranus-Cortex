@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Button, Column, Grid } from '@carbon/react';
+import { Button } from '@carbon/react';
 
 const media = {
   hero: 'https://images.unsplash.com/photo-1777959276997-ce00ccdf9d5f?auto=format&fit=crop&fm=jpg&q=90&w=2400',
